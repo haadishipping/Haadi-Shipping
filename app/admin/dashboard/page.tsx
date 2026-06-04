@@ -31,10 +31,13 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      <div className="mt-6 flex gap-3">
-        <a href="/admin/shipments" className="inline-flex h-9 items-center rounded border px-3 text-sm hover:bg-white">View all shipments</a>
-        <a href="/admin/yard" className="inline-flex h-9 items-center rounded border px-3 text-sm hover:bg-white">Go to yard queue</a>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a href="/admin/shipments" className="inline-flex h-9 items-center rounded border px-4 text-sm hover:bg-white">View shipments + bulk import</a>
+        <a href="/admin/shipments" className="inline-flex h-9 items-center rounded border px-4 text-sm hover:bg-white">Subscribers & revenue reports</a>
+        <a href="/subscribe" className="inline-flex h-9 items-center rounded border px-4 text-sm hover:bg-white" target="_blank" rel="noreferrer">Open public signup form ↗</a>
       </div>
+
+      <div className="mt-8 text-xs text-neutral-500">Tip: Use “Run AI update agent now” on the shipments page to execute the email/SMS engine immediately.</div>
     </div>
   );
 }

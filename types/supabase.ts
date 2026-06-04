@@ -77,30 +77,264 @@ export interface Database {
         }
         Relationships: []
       }
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      get_my_customer_id: {
-        Args: Record<PropertyKey, never>
-        Returns: string | null
+
+      // Haadi Shipping AI agent tables (marketing email/SMS updates)
+      shippers: {
+        Row: {
+          id: string
+          email: string
+          phone: string | null
+          full_name: string
+          preferred_language: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          email: string
+          phone?: string | null
+          full_name: string
+          preferred_language?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          phone?: string | null
+          full_name?: string
+          preferred_language?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
-      is_staff: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
+      shipments: {
+        Row: {
+          id: string
+          reference_number: string
+          customer_id: string | null
+          shipper_id: string | null
+          status: string
+          carrier: string | null
+          carrier_tracking_number: string | null
+          origin_city: string | null
+          destination_city: string
+          vessel: string | null
+          container_number: string | null
+          latest_eta: string | null
+          current_location: string | null
+          last_checked_at: string | null
+          metadata: Json
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          reference_number: string
+          customer_id?: string | null
+          shipper_id?: string | null
+          status?: string
+          carrier?: string | null
+          carrier_tracking_number?: string | null
+          origin_city?: string | null
+          destination_city: string
+          vessel?: string | null
+          container_number?: string | null
+          latest_eta?: string | null
+          current_location?: string | null
+          last_checked_at?: string | null
+          metadata?: Json
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          reference_number?: string
+          customer_id?: string | null
+          shipper_id?: string | null
+          status?: string
+          carrier?: string | null
+          carrier_tracking_number?: string | null
+          origin_city?: string | null
+          destination_city?: string
+          vessel?: string | null
+          container_number?: string | null
+          latest_eta?: string | null
+          current_location?: string | null
+          last_checked_at?: string | null
+          metadata?: Json
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
-      is_admin: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
+      shipment_subscriptions: {
+        Row: {
+          id: string
+          shipment_id: string
+          shipper_id: string
+          subscribed_at: string
+          subscription_type: string
+          is_active: boolean
+          paid_until: string | null
+          stripe_payment_intent_id: string | null
+          stripe_checkout_session_id: string | null
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          shipment_id: string
+          shipper_id: string
+          subscribed_at?: string
+          subscription_type?: string
+          is_active?: boolean
+          paid_until?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_checkout_session_id?: string | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          shipment_id?: string
+          shipper_id?: string
+          subscribed_at?: string
+          subscription_type?: string
+          is_active?: boolean
+          paid_until?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_checkout_session_id?: string | null
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      shipment_updates: {
+        Row: {
+          id: string
+          shipment_id: string
+          status: string | null
+          status_detail: string | null
+          location: string | null
+          eta: string | null
+          raw: Json | null
+          fetched_at: string
+        }
+        Insert: {
+          id?: string
+          shipment_id: string
+          status?: string | null
+          status_detail?: string | null
+          location?: string | null
+          eta?: string | null
+          raw?: Json | null
+          fetched_at?: string
+        }
+        Update: {
+          id?: string
+          shipment_id?: string
+          status?: string | null
+          status_detail?: string | null
+          location?: string | null
+          eta?: string | null
+          raw?: Json | null
+          fetched_at?: string
+        }
+        Relationships: []
+      }
+      communications: {
+        Row: {
+          id: string
+          shipment_subscription_id: string
+          channel: 'email' | 'sms'
+          subject: string | null
+          body: string
+          status: string
+          provider_message_id: string | null
+          error: string | null
+          sent_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          shipment_subscription_id: string
+          channel: 'email' | 'sms'
+          subject?: string | null
+          body: string
+          status?: string
+          provider_message_id?: string | null
+          error?: string | null
+          sent_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          shipment_subscription_id?: string
+          channel?: 'email' | 'sms'
+          subject?: string | null
+          body?: string
+          status?: string
+          provider_message_id?: string | null
+          error?: string | null
+          sent_at?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          id: string
+          shipment_subscription_id: string | null
+          shipper_id: string | null
+          stripe_payment_intent: string | null
+          amount_cents: number
+          currency: string
+          status: string
+          description: string | null
+          period_start: string | null
+          period_end: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          shipment_subscription_id?: string | null
+          shipper_id?: string | null
+          stripe_payment_intent?: string | null
+          amount_cents: number
+          currency?: string
+          status?: string
+          description?: string | null
+          period_start?: string | null
+          period_end?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          shipment_subscription_id?: string | null
+          shipper_id?: string | null
+          stripe_payment_intent?: string | null
+          amount_cents?: number
+          currency?: string
+          status?: string
+          description?: string | null
+          period_start?: string | null
+          period_end?: string | null
+          created_at?: string
+        }
+        Relationships: []
       }
     }
+    Views: { [_ in never]: never }
+    Functions: {}
     Enums: {
       staff_role: 'staff' | 'admin'
     }
-    CompositeTypes: {
-      [_ in never]: never
-    }
+    CompositeTypes: { [_ in never]: never }
   }
 }
 
@@ -108,5 +342,11 @@ export interface Database {
 export type Customer = Database['public']['Tables']['customers']['Row']
 export type Staff = Database['public']['Tables']['staff']['Row']
 
-// User role type for convenience
+export type Shipper = Database['public']['Tables']['shippers']['Row']
+export type Shipment = Database['public']['Tables']['shipments']['Row']
+export type ShipmentSubscription = Database['public']['Tables']['shipment_subscriptions']['Row']
+export type ShipmentUpdate = Database['public']['Tables']['shipment_updates']['Row']
+export type Communication = Database['public']['Tables']['communications']['Row']
+export type Payment = Database['public']['Tables']['payments']['Row']
+
 export type UserRole = 'customer' | 'staff' | 'admin' | null

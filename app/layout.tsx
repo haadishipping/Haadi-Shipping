@@ -39,6 +39,7 @@ export default function RootLayout({
             <div className="flex items-center gap-5 text-sm">
               <Link href="/services" className="hover:underline">Services</Link>
               <Link href="/track" className="hover:underline">Track</Link>
+              <Link href="/subscribe" className="hover:underline">Get updates</Link>
               <Link href="/faq" className="hover:underline">FAQ</Link>
               <Link href="/contact" className="hover:underline">Contact</Link>
               <span className="w-px h-4 bg-neutral-200 mx-1" />
