@@ -1,8 +1,13 @@
-export default function AdminHome() {
+import { requireStaffOrAdmin, getCurrentUser } from '@/lib/auth/actions';
+
+export default async function AdminDashboard() {
+  await requireStaffOrAdmin();
+  const user = await getCurrentUser();
+
   return (
     <div className="p-8">
       <h1 className="text-2xl font-semibold tracking-tight mb-1">Operations</h1>
-      <p className="text-neutral-600 mb-6 text-sm">KPI tiles and problem queue will live here.</p>
+      <p className="text-neutral-600 mb-6 text-sm">KPI tiles and problem queue will live here. (Hi, {user?.email || 'staff'})</p>
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
         {[

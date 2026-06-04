@@ -1,7 +1,12 @@
-export default function CustomerDashboard() {
+import { requireCustomer, getCurrentUser } from '@/lib/auth/actions';
+
+export default async function CustomerDashboard() {
+  await requireCustomer();
+  const user = await getCurrentUser();
+
   return (
     <div className="p-8 max-w-5xl mx-auto">
-      <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Welcome back{user?.email ? ', ' + (user.email.split('@')[0]) : ''}</h1>
       <p className="mt-1 text-neutral-600 text-sm">Your shipments will appear here once you create one.</p>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
