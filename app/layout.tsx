@@ -43,7 +43,7 @@ export default function RootLayout({
               <Link href="/contact" className="hover:underline">Contact</Link>
               <span className="w-px h-4 bg-neutral-200 mx-1" />
               <Link href="/login" className="rounded-full px-3 py-1 border border-neutral-200 hover:bg-neutral-50">Log in</Link>
-              <Link href="/signup" className="rounded-full bg-neutral-950 px-3 py-1 text-white hover:bg-black">Get started</Link>
+              <Link href="/signup" className="rounded-full bg-neutral-950 px-3 py-1 text-white hover:bg-black">Sign up</Link>
             </div>
           </div>
         </nav>
