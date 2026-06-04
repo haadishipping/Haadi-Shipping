@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Haadi Shipping
+
+Shipping vehicles and goods from the U.S. to Africa. Reliable ocean container logistics platform.
+
+Two apps in one codebase:
+- Customer portal (authenticated)
+- Staff / Admin operations dashboard (authenticated, role-based)
+
+See detailed product spec: `docs/PRODUCT_SPEC.md`
+Full technical + product continuation analysis + next-10 tasks: `docs/PROJECT_ANALYSIS_AND_ROADMAP.md`
+
+## Tech
+
+- Next.js (App Router) 16 + TypeScript
+- Tailwind CSS
+- Supabase (Postgres + Auth + Storage)
+- Deploy: Vercel
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000 (marketing shell is live; full customer & staff apps are being built per the roadmap).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.local.example` → `.env.local` and fill in your Supabase project keys (provisioned).
 
-## Learn More
+## Current Status
 
-To learn more about Next.js, take a look at the following resources:
+This is a **greenfield** implementation. We've completed:
+- Project scaffolding + Supabase client setup for App Router
+- Initial marketing homepage matching the product tone
+- Comprehensive analysis + 11-section roadmap (see docs/)
+- The next steps are defined and prioritized in PROJECT_ANALYSIS_AND_ROADMAP.md
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Next (per roadmap)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Follow the exact "Immediate Next 10 Tasks" list in the analysis doc. First task in progress: package naming, clean CSS, foundation commits.
 
-## Deploy on Vercel
+## Foundation documents (committed)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- PRODUCT_SPEC.md — authoritative feature + data requirements
+- PROJECT_ANALYSIS_AND_ROADMAP.md — 11-section diagnosis, vision, architecture, prioritized tasks, build plan
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+Private — internal use.
