@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnings Statement</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Courier New', Courier, monospace;
+    background: #e8e8e8;
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+  .stub {
+    max-width: 840px;
+    width: 100%;
+    background: #fff;
+    border: 2px solid #999;
+    padding: 10px 16px 16px;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+  }
+  .company {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  .addr {
+    font-size: 10px;
+    color: #444;
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+  }
+  .title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #003;
+    margin-top: 4px;
+  }
+
+  /* Info grid */
+  .info-grid {
+    display: flex;
+    border: 1px solid #000;
+    margin-bottom: 6px;
+  }
+  .info-grid .col {
+    flex: 1;
+    border-right: 1px solid #000;
+    font-size: 10px;
+  }
+  .info-grid .col:last-child { border-right: none; }
+  .info-grid .label {
+    background: #002060;
+    color: #fff;
+    font-weight: bold;
+    padding: 5px 8px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+  .info-grid .value {
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    min-height: 26px;
+  }
+
+  /* Main grid: left=earnings, right=deductions */
+  .main-grid {
+    display: flex;
+    border: 1px solid #000;
+    margin-bottom: 6px;
+  }
+  .earnings-side {
+    flex: 0 0 48%;
+    border-right: 1px solid #000;
+  }
+  .deductions-side {
+    flex: 0 0 52%;
+  }
+
+  /* Shared sub-header for both sides */
+  .sub-header {
+    display: flex;
+    background: #002060;
+    color: #fff;
+    font-size: 9px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .sub-header > div {
+    padding: 5px 4px;
+    border-right: 1px solid #557;
+  }
+  .sub-header > div:last-child { border-right: none; }
+
+  .eh-type   { flex: 0 0 34%; text-align: left; padding-left: 8px !important; }
+  .eh-rate   { flex: 0 0 16%; }
+  .eh-hours  { flex: 0 0 16%; }
+  .eh-curr   { flex: 0 0 16%; }
+  .eh-ytd    { flex: 0 0 18%; }
+
+  .dh-name   { flex: 0 0 44%; text-align: left; padding-left: 8px !important; }
+  .dh-curr   { flex: 0 0 24%; }
+  .dh-ytd    { flex: 0 0 32%; }
+
+  /* Row template for earnings */
+  .e-row {
+    display: flex;
+    font-size: 11px;
+    border-bottom: 1px solid #ccc;
+    min-height: 25px;
+  }
+  .e-row:last-child { border-bottom: none; }
+  .e-row > div {
+    padding: 4px;
+    border-right: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .e-row > div:last-child { border-right: none; }
+  .e-label { flex: 0 0 34%; text-align: left; padding-left: 8px !important; justify-content: flex-start !important; font-weight: bold; }
+  .e-rate  { flex: 0 0 16%; }
+  .e-hours { flex: 0 0 16%; }
+  .e-curr  { flex: 0 0 16%; }
+  .e-ytd   { flex: 0 0 18%; }
+
+  /* Row template for deductions */
+  .d-row {
+    display: flex;
+    font-size: 11px;
+    border-bottom: 1px solid #ccc;
+    min-height: 25px;
+  }
+  .d-row:last-child { border-bottom: none; }
+  .d-row > div {
+    padding: 4px;
+    border-right: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .d-row > div:last-child { border-right: none; }
+  .d-label { flex: 0 0 44%; text-align: left; padding-left: 8px !important; justify-content: flex-start !important; }
+  .d-curr  { flex: 0 0 24%; }
+  .d-ytd   { flex: 0 0 32%; }
+
+  /* Summary */
+  .summary {
+    display: flex;
+    border: 1px solid #000;
+    border-top: 2px solid #000;
+  }
+  .summary .col {
+    flex: 1;
+    border-right: 1px solid #000;
+    font-size: 10px;
+  }
+  .summary .col:last-child { border-right: none; }
+  .summary .label {
+    background: #002060;
+    color: #fff;
+    font-weight: bold;
+    padding: 5px 4px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+  }
+  .summary .value {
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .bottom-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #888;
+    text-decoration: none;
+    color: #333;
+    background: #fff;
+    font-size: 11px;
+  }
+  .bottom-nav a.active {
+    background: #002060;
+    color: #fff;
+    border-color: #002060;
+  }
+</style>
+</head>
+<body>
+
+<div class="stub">
+
+  <!-- === TOP ROW === -->
+  <div class="top-row">
+    <div>
+      <div class="company">SINCLAIR TOWING COMPANY</div>
+      <div class="addr">10989 Bluffside Dr, 3103</div>
+      <div class="addr">Studio City, CA 91604</div>
+    </div>
+    <div class="title">Earnings Statement</div>
+  </div>
+
+  <!-- === EMPLOYEE INFO === -->
+  <div class="info-grid">
+    <div class="col">
+      <div class="label">Employee Name</div>
+      <div class="value">TREVOR S ALEXANDER</div>
+    </div>
+    <div class="col">
+      <div class="label">Social Sec. ID</div>
+      <div class="value">XXX-XX-5898</div>
+    </div>
+    <div class="col">
+      <div class="label">Employee ID</div>
+      <div class="value"></div>
+    </div>
+    <div class="col">
+      <div class="label">Pay Record</div>
+      <div class="value">05/25/2026 — 06/07/2026</div>
+    </div>
+    <div class="col">
+      <div class="label">Pay Date</div>
+      <div class="value">06/09/2026</div>
+    </div>
+  </div>
+
+  <!-- === EARNINGS + DEDUCTIONS === -->
+  <div class="main-grid">
+
+    <!-- EARNINGS SIDE -->
+    <div class="earnings-side">
+      <div class="sub-header">
+        <div class="eh-type">Earnings</div>
+        <div class="eh-rate">Rate</div>
+        <div class="eh-hours">Hours</div>
+        <div class="eh-curr">Current</div>
+        <div class="eh-ytd">Year to Date</div>
+      </div>
+      <div class="e-row">
+        <div class="e-label">Regular Income</div>
+        <div class="e-rate"></div>
+        <div class="e-hours"></div>
+        <div class="e-curr">$5,769.23</div>
+        <div class="e-ytd">$69,230.76</div>
+      </div>
+    </div>
+
+    <!-- DEDUCTIONS SIDE -->
+    <div class="deductions-side">
+      <div class="sub-header">
+        <div class="dh-name">Deductions</div>
+        <div class="dh-curr">Current</div>
+        <div class="dh-ytd">Year to Date</div>
+      </div>
+      <div class="d-row">
+        <div class="d-label">Federal Income Tax</div>
+        <div class="d-curr"></div>
+        <div class="d-ytd">$11,415.72</div>
+      </div>
+      <div class="d-row">
+        <div class="d-label">Social Security</div>
+        <div class="d-curr"></div>
+        <div class="d-ytd">$4,292.28</div>
+      </div>
+      <div class="d-row">
+        <div class="d-label">Medicare</div>
+        <div class="d-curr"></div>
+        <div class="d-ytd">$1,003.80</div>
+      </div>
+      <div class="d-row">
+        <div class="d-label">California SDI</div>
+        <div class="d-curr"></div>
+        <div class="d-ytd">$900.00</div>
+      </div>
+      <div class="d-row">
+        <div class="d-label">California State Tax</div>
+        <div class="d-curr"></div>
+        <div class="d-ytd">$5,004.84</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- === SUMMARY === -->
+  <div class="summary">
+    <div class="col">
+      <div class="label">YTD Gross</div>
+      <div class="value">$69,230.76</div>
+    </div>
+    <div class="col">
+      <div class="label">YTD Deductions</div>
+      <div class="value">$22,616.64</div>
+    </div>
+    <div class="col">
+      <div class="label">YTD Net Pay</div>
+      <div class="value">$46,614.12</div>
+    </div>
+    <div class="col">
+      <div class="label">Current Total</div>
+      <div class="value">$5,769.23</div>
+    </div>
+    <div class="col">
+      <div class="label">Current Deductions</div>
+      <div class="value">$1,884.72</div>
+    </div>
+    <div class="col">
+      <div class="label">Net Pay</div>
+      <div class="value">$3,884.51</div>
+    </div>
+  </div>
+
+  <!-- === PAGE NAV === -->
+  <div class="bottom-nav">
+    <a href="#">&laquo;</a>
+    <a href="#" class="active">1</a>
+    <a href="#">2</a>
+    <a href="#">3</a>
+    <a href="#">&raquo;</a>
+  </div>
+
+</div>
+
+</body>
+</html>
